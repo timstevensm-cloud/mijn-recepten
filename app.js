@@ -734,7 +734,7 @@ function renderRecipeMatches() {
     return;
   }
 
-  const tolerance = target * 0.1;
+  const tolerance = target * 0.15;
   const selectedMeal = mealFilter.value;
   const matchingRecipes = recipes
     .map((recipe) => {
@@ -754,8 +754,8 @@ function renderRecipeMatches() {
     );
 
   finderHint.textContent = matchingRecipes.length
-    ? `${matchingRecipes.length} ${matchingRecipes.length === 1 ? "recept" : "recepten"} gevonden binnen 10% van je doel${selectedMeal === "all" ? "" : ` voor ${mealFilter.selectedOptions[0].textContent.toLocaleLowerCase("nl")}`}.`
-    : `Geen recepten gevonden${selectedMeal === "all" ? "" : ` voor ${mealFilter.selectedOptions[0].textContent.toLocaleLowerCase("nl")}`} binnen 10% van je kcal-doel.`;
+    ? `${matchingRecipes.length} ${matchingRecipes.length === 1 ? "recept" : "recepten"} gevonden binnen 15% van je doel${selectedMeal === "all" ? "" : ` voor ${mealFilter.selectedOptions[0].textContent.toLocaleLowerCase("nl")}`}.`
+    : `Geen recepten gevonden${selectedMeal === "all" ? "" : ` voor ${mealFilter.selectedOptions[0].textContent.toLocaleLowerCase("nl")}`} binnen 15% van je kcal-doel.`;
 
   for (const match of matchingRecipes) {
     const item = document.createElement("li");
