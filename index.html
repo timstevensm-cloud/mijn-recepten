@@ -41,8 +41,12 @@
           <option value="avondeten">Avondeten</option>
           <option value="snacks">Snacks</option>
         </select>
-        <p id="finder-hint" class="hint" role="status" aria-live="polite">Vul een kcal-doel in om passende recepten te zien.</p>
-        <ul id="recipe-matches" class="recipe-matches" aria-label="Recepten binnen 15 procent van je kcal-doel"></ul>
+        <label for="ingredient-filter">Ingrediënt (optioneel)</label>
+        <input id="ingredient-filter" type="search" list="ingredient-suggestions" placeholder="Bijvoorbeeld kip, pasta of ei" autocomplete="off">
+        <datalist id="ingredient-suggestions"></datalist>
+        <p class="hint">Begin te typen voor suggesties uit je productenlijst. Je kunt ook alleen op ingrediënt zoeken, zonder kcal-doel.</p>
+        <p id="finder-hint" class="hint" role="status" aria-live="polite">Vul een kcal-doel in of kies een ingrediënt om recepten te zien.</p>
+        <ul id="recipe-matches" class="recipe-matches" aria-label="Recepten die aan je filters voldoen"></ul>
       </div>
 
       <nav class="home-navigation" aria-label="App-onderdelen">
@@ -69,6 +73,7 @@
       <h2 id="recipe-detail-name"></h2>
       <p id="recipe-detail-meta" class="recipe-meta"></p>
       <p id="recipe-detail-calories" class="recipe-calories"></p>
+      <p id="recipe-detail-ingredient-total" class="recipe-ingredient-total"></p>
       <div class="recipe-detail-section">
         <h3>Ingrediënten</h3>
         <ul id="recipe-detail-ingredients" class="recipe-detail-ingredients"></ul>
@@ -120,8 +125,8 @@
       </div>
 
       <div class="starter-extra-products">
-        <button id="add-extra-products" class="button-secondary" type="button" disabled>Voeg 200 extra ingrediënten toe</button>
-        <p class="hint">Een extra verzameling groenten, vlees, vis, granen, zuivel, kruiden en smaakmakers. Waarden zijn gemiddelde schattingen per 100 g of 100 ml.</p>
+        <button id="add-extra-products" class="button-secondary" type="button" disabled>Voeg 210 extra ingrediënten toe</button>
+        <p class="hint">Met extra saladegroenten, croutons, pesto en ei. Waarden zijn gemiddelde schattingen per 100 g of 100 ml.</p>
       </div>
 
       <label class="search-label" for="product-search">Producten zoeken</label>
@@ -181,8 +186,8 @@
       </div>
 
       <div class="starter-extra-recipes">
-        <button id="add-extra-recipes" class="button-secondary" type="button" disabled>Voeg 100 extra recepten toe</button>
-        <p class="hint">Met stoofpotjes, curry’s en Vlaamse gerechten. Ingrediënten en bereiding zijn zelf geformuleerd; bestaande recepten blijven behouden.</p>
+        <button id="add-extra-recipes" class="button-secondary" type="button" disabled>Voeg 112 extra recepten toe</button>
+        <p class="hint">Met stoofpotjes, curry’s, Vlaamse gerechten en salades met kip, pasta en ei. Ingrediënten en bereiding zijn zelf geformuleerd; bestaande recepten blijven behouden.</p>
       </div>
 
       <p class="hint">Tik op de naam van een recept om de ingrediënten en bereiding te bekijken.</p>

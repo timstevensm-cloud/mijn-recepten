@@ -35,11 +35,14 @@ const saveRecipeButton = document.querySelector("#save-recipe");
 const cancelRecipeEditButton = document.querySelector("#cancel-recipe-edit");
 const targetCaloriesInput = document.querySelector("#target-kcal");
 const mealFilter = document.querySelector("#meal-filter");
+const ingredientFilterInput = document.querySelector("#ingredient-filter");
+const ingredientSuggestions = document.querySelector("#ingredient-suggestions");
 const finderHint = document.querySelector("#finder-hint");
 const recipeMatches = document.querySelector("#recipe-matches");
 const recipeDetailName = document.querySelector("#recipe-detail-name");
 const recipeDetailMeta = document.querySelector("#recipe-detail-meta");
 const recipeDetailCalories = document.querySelector("#recipe-detail-calories");
+const recipeDetailIngredientTotal = document.querySelector("#recipe-detail-ingredient-total");
 const recipeDetailIngredients = document.querySelector("#recipe-detail-ingredients");
 const recipeDetailPreparation = document.querySelector("#recipe-detail-preparation");
 const exportBackupButton = document.querySelector("#export-backup");
@@ -378,6 +381,18 @@ function renderProducts() {
   }
 }
 
+function renderIngredientSuggestions() {
+  const productNames = [...new Set(products.map((product) => product.name))]
+    .sort((first, second) => first.localeCompare(second, "nl"));
+  ingredientSuggestions.replaceChildren(
+    ...productNames.map((name) => {
+      const option = document.createElement("option");
+      option.value = name;
+      return option;
+    })
+  );
+}
+
 function productKey(name, unit) {
   return `${name.trim().toLocaleLowerCase("nl")}|${unit}`;
 }
@@ -407,7 +422,7 @@ function loadCommonProducts() {
 }
 
 function loadExtraProducts() {
-  return loadProductPack("extra-producten.json", 200, "extra ingrediënten");
+  return loadProductPack("extra-producten.json", 210, "extra ingrediënten");
 }
 
 async function ensureCommonProducts(commonProducts) {
@@ -609,7 +624,7 @@ async function addExtraRecipes() {
     }
     const recipeData = await recipeResponse.json();
     const availableProducts = [...commonProducts, ...extraProducts];
-    validateRecipePack(recipeData, 100, availableProducts, "extra recepten");
+    validateRecipePack(recipeData, 112, availableProducts, "extra recepten");
     const result = await mergeRecipePack(
       recipeData.recipes,
       availableProducts,
@@ -643,6 +658,7 @@ function resetForm() {
 async function refreshProducts() {
   products = await readProducts();
   renderProducts();
+  renderIngredientSuggestions();
   refreshIngredientProductOptions();
   renderRecipes();
   updateRecipeFormAvailability();
@@ -749,6 +765,35 @@ function calculateRecipeCalories(recipe) {
   return total;
 }
 
+function calculateRecipeIngredientTotals(recipe) {
+  const totals = { g: 0, ml: 0 };
+  for (const ingredient of recipe.ingredients) {
+    const product = products.find((item) => item.id === ingredient.productId);
+    if (!product) {
+      return null;
+    }
+    totals[product.unit] += ingredient.quantity;
+  }
+  return totals;
+}
+
+function formatRecipeIngredientTotals(recipe) {
+  const totals = calculateRecipeIngredientTotals(recipe);
+  if (!totals) {
+    return "Totale hoeveelheid niet beschikbaar: een ingrediënt ontbreekt.";
+  }
+
+  const parts = ["g", "ml"]
+    .filter((unit) => totals[unit] > 0)
+    .map((unit) => `${formatCalories(totals[unit])} ${unit}`);
+  const label = totals.ml > 0 && totals.g === 0
+    ? "Totale hoeveelheid"
+    : totals.ml > 0
+      ? "Totale hoeveelheid"
+      : "Totaal gewicht";
+  return `${label} in dit recept: ${parts.join(" + ") || "0 g"}`;
+}
+
 function formatCalories(value) {
   return new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 1 }).format(value);
 }
@@ -764,6 +809,7 @@ function renderRecipeDetail(recipe) {
   recipeDetailCalories.textContent = totalCalories === null
     ? "Een ingrediënt verwijst naar een verwijderd product."
     : `${formatCalories(totalCalories)} kcal totaal · ${formatCalories(totalCalories / recipe.servings)} kcal per portie`;
+  recipeDetailIngredientTotal.textContent = formatRecipeIngredientTotals(recipe);
   recipeDetailIngredients.replaceChildren();
   for (const ingredient of recipe.ingredients) {
     const item = document.createElement("li");
@@ -819,6 +865,11 @@ function renderRecipes() {
     }
     info.append(calories);
 
+    const ingredientTotal = document.createElement("p");
+    ingredientTotal.className = "recipe-ingredient-total";
+    ingredientTotal.textContent = formatRecipeIngredientTotals(recipe);
+    info.append(ingredientTotal);
+
     header.append(info);
     item.append(header);
 
@@ -844,13 +895,15 @@ function renderRecipes() {
 
 function renderRecipeMatches() {
   recipeMatches.replaceChildren();
-  const target = Number(targetCaloriesInput.value);
-  if (targetCaloriesInput.value.trim() === "") {
-    finderHint.textContent = "Vul een kcal-doel in om passende recepten te zien.";
+  const targetValue = targetCaloriesInput.value.trim();
+  const target = targetValue === "" ? null : Number(targetValue);
+  const ingredientQuery = ingredientFilterInput.value.trim().toLocaleLowerCase("nl");
+  if (target !== null && (!Number.isFinite(target) || target <= 0)) {
+    finderHint.textContent = "Vul een kcal-doel groter dan 0 in.";
     return;
   }
-  if (!Number.isFinite(target) || target <= 0) {
-    finderHint.textContent = "Vul een kcal-doel groter dan 0 in.";
+  if (target === null && ingredientQuery === "") {
+    finderHint.textContent = "Vul een kcal-doel in of kies een ingrediënt om recepten te zien.";
     return;
   }
   if (recipes.length === 0) {
@@ -858,7 +911,7 @@ function renderRecipeMatches() {
     return;
   }
 
-  const tolerance = target * 0.15;
+  const tolerance = target === null ? Infinity : target * 0.15;
   const selectedMeal = mealFilter.value;
   const matchingRecipes = recipes
     .map((recipe) => {
@@ -867,19 +920,37 @@ function renderRecipeMatches() {
         return null;
       }
       const caloriesPerServing = totalCalories / recipe.servings;
-      const difference = Math.abs(caloriesPerServing - target);
+      const difference = target === null ? 0 : Math.abs(caloriesPerServing - target);
       const mealMatches = selectedMeal === "all"
         || recipe.category.trim().toLocaleLowerCase("nl") === selectedMeal;
-      return difference <= tolerance && mealMatches ? { recipe, caloriesPerServing, difference } : null;
+      const ingredientMatches = ingredientQuery === ""
+        || recipe.ingredients.some((ingredient) => {
+          const product = products.find((item) => item.id === ingredient.productId);
+          return product && product.name.toLocaleLowerCase("nl").includes(ingredientQuery);
+        });
+      return difference <= tolerance && mealMatches && ingredientMatches
+        ? { recipe, caloriesPerServing, difference }
+        : null;
     })
     .filter((match) => match !== null)
     .sort((first, second) =>
       first.difference - second.difference || first.recipe.name.localeCompare(second.recipe.name, "nl")
     );
 
+  const filters = [];
+  if (target !== null) {
+    filters.push(`binnen 15% van je doel van ${formatCalories(target)} kcal`);
+  }
+  if (selectedMeal !== "all") {
+    filters.push(`voor ${mealFilter.selectedOptions[0].textContent.toLocaleLowerCase("nl")}`);
+  }
+  if (ingredientQuery !== "") {
+    filters.push(`met een ingrediënt dat "${ingredientFilterInput.value.trim()}" bevat`);
+  }
+  const filterDescription = filters.length ? ` ${filters.join(" en ")}` : "";
   finderHint.textContent = matchingRecipes.length
-    ? `${matchingRecipes.length} ${matchingRecipes.length === 1 ? "recept" : "recepten"} gevonden binnen 15% van je doel${selectedMeal === "all" ? "" : ` voor ${mealFilter.selectedOptions[0].textContent.toLocaleLowerCase("nl")}`}.`
-    : `Geen recepten gevonden${selectedMeal === "all" ? "" : ` voor ${mealFilter.selectedOptions[0].textContent.toLocaleLowerCase("nl")}`} binnen 15% van je kcal-doel.`;
+    ? `${matchingRecipes.length} ${matchingRecipes.length === 1 ? "recept" : "recepten"} gevonden${filterDescription}.`
+    : `Geen recepten gevonden${filterDescription}.`;
 
   for (const match of matchingRecipes) {
     const item = document.createElement("li");
@@ -892,7 +963,7 @@ function renderRecipeMatches() {
     name.textContent = `${match.recipe.name} · ${match.recipe.category}`;
     const calories = document.createElement("span");
     calories.className = "recipe-match-calories";
-    calories.textContent = `${formatCalories(match.caloriesPerServing)} kcal per portie`;
+    calories.textContent = `${formatCalories(match.caloriesPerServing)} kcal per portie · ${formatRecipeIngredientTotals(match.recipe).replace(/^(Totaal gewicht|Totale hoeveelheid) in dit recept: /, "")}`;
     link.append(name, calories);
     item.append(link);
     recipeMatches.append(item);
@@ -1035,6 +1106,7 @@ addExtraRecipesButton.addEventListener("click", addExtraRecipes);
 cancelRecipeEditButton.addEventListener("click", resetRecipeForm);
 targetCaloriesInput.addEventListener("input", renderRecipeMatches);
 mealFilter.addEventListener("change", renderRecipeMatches);
+ingredientFilterInput.addEventListener("input", renderRecipeMatches);
 exportBackupButton.addEventListener("click", exportBackup);
 backupFileInput.addEventListener("change", () => importBackup(backupFileInput.files[0]));
 window.addEventListener("hashchange", showCurrentScreen);

@@ -475,6 +475,7 @@ button.button-secondary:hover {
 
 .recipe-meta,
 .recipe-calories,
+.recipe-ingredient-total,
 .recipe-preparation {
   margin: 7px 0 0;
   color: #52665f;

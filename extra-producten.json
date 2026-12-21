@@ -1000,6 +1000,56 @@
                          "name":  "Kardemom, gemalen",
                          "kcal":  311,
                          "unit":  "g"
+                     },
+                     {
+                         "name":  "Rucola, rauw",
+                         "kcal":  25,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Romaine sla, rauw",
+                         "kcal":  17,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Radicchio, rauw",
+                         "kcal":  23,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Mais, zoet, uit blik, uitgelekt",
+                         "kcal":  81,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Croutons, naturel",
+                         "kcal":  407,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Basilicumpesto",
+                         "kcal":  450,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Ei, hardgekookt",
+                         "kcal":  155,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Augurk, zoetzuur",
+                         "kcal":  12,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Bieslook, vers",
+                         "kcal":  30,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Kipfilet, gerookt",
+                         "kcal":  110,
+                         "unit":  "g"
                      }
                  ]
 }

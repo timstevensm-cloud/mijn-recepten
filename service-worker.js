@@ -1,4 +1,4 @@
-const cacheName = "mijn-recepten-v2";
+const cacheName = "mijn-recepten-v6";
 const appShell = [
   "./",
   "./index.html",
