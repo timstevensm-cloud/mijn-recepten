@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b54">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mijn recepten">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <title>Mijn recepten</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width">
+      <p class="eyebrow">Jouw persoonlijke keukenhulp</p>
+      <h1>Mijn recepten</h1>
+      <p>Bewaar voedingsproducten en vind straks recepten die bij je passen.</p>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <section class="panel" aria-labelledby="products-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Stap 1</p>
+          <h2 id="products-heading">Voedingsproducten</h2>
+        </div>
+        <span id="product-count" class="count">0 producten</span>
+      </div>
+
+      <form id="product-form">
+        <input id="product-id" type="hidden">
+        <div class="form-grid">
+          <label>
+            Naam
+            <input id="product-name" name="name" type="text" maxlength="100" required placeholder="Bijvoorbeeld havermout">
+          </label>
+          <label>
+            kcal per 100
+            <input id="product-kcal" name="kcal" type="number" min="0" step="any" required placeholder="389">
+          </label>
+          <label>
+            Eenheid
+            <select id="product-unit" name="unit">
+              <option value="g">gram (g)</option>
+              <option value="ml">milliliter (ml)</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button id="save-product" type="submit">Product toevoegen</button>
+          <button id="cancel-edit" class="button-secondary" type="button" hidden>Annuleren</button>
+        </div>
+      </form>
+
+      <label class="search-label" for="product-search">Producten zoeken</label>
+      <input id="product-search" type="search" placeholder="Typ een productnaam">
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <ul id="product-list" class="product-list" aria-label="Opgeslagen producten"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="recipes-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Stap 2</p>
+          <h2 id="recipes-heading">Recepten</h2>
+        </div>
+        <span id="recipe-count" class="count">0 recepten</span>
+      </div>
+
+      <p id="recipe-status" class="status" role="status" aria-live="polite"></p>
+      <p id="no-products-hint" class="hint" hidden>Voeg eerst een voedingsproduct toe om een recept te maken.</p>
+      <form id="recipe-form">
+        <input id="recipe-id" type="hidden">
+        <div class="form-grid recipe-fields">
+          <label>
+            Naam van het recept
+            <input id="recipe-name" type="text" maxlength="120" required placeholder="Bijvoorbeeld havermoutpap">
+          </label>
+          <label>
+            Categorie
+            <input id="recipe-category" type="text" maxlength="60" required placeholder="Bijvoorbeeld ontbijt">
+          </label>
+          <label>
+            Aantal porties
+            <input id="recipe-servings" type="number" min="1" step="1" required value="1">
+          </label>
+        </div>
+
+        <div class="subsection-heading">
+          <h3>Ingrediënten</h3>
+          <button id="add-ingredient" class="button-secondary" type="button">Ingrediënt toevoegen</button>
+        </div>
+        <div id="ingredient-list" class="ingredient-list"></div>
+
+        <label class="preparation-label">
+          Bereiding
+          <textarea id="recipe-preparation" rows="4" maxlength="5000" required placeholder="Beschrijf stap voor stap hoe je het recept maakt"></textarea>
+        </label>
+        <div class="form-actions">
+          <button id="save-recipe" type="submit">Recept toevoegen</button>
+          <button id="cancel-recipe-edit" class="button-secondary" type="button" hidden>Annuleren</button>
+        </div>
+      </form>
+
+      <div class="recipe-finder" aria-labelledby="finder-heading">
+        <h3 id="finder-heading">Zoek op kcal per portie</h3>
+        <label for="target-kcal">Jouw kcal-doel per portie</label>
+        <input id="target-kcal" type="number" min="0.1" step="any" placeholder="Bijvoorbeeld 500">
+        <label for="meal-filter">Maaltijd</label>
+        <select id="meal-filter">
+          <option value="all">Alle maaltijden</option>
+          <option value="ontbijt">Ontbijt</option>
+          <option value="middagmaal">Middagmaal</option>
+          <option value="avondeten">Avondeten</option>
+          <option value="snacks">Snacks</option>
+        </select>
+        <p id="finder-hint" class="hint" role="status" aria-live="polite">Vul een kcal-doel in om passende recepten te zien.</p>
+        <ul id="recipe-matches" class="recipe-matches" aria-label="Recepten binnen 10 procent van je kcal-doel"></ul>
+      </div>
+
+      <ul id="recipe-list" class="recipe-list" aria-label="Opgeslagen recepten"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="backup-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Stap 4</p>
+          <h2 id="backup-heading">Back-up</h2>
+        </div>
+      </div>
+      <p class="hint">Bewaar een kopie van je producten en recepten als JSON-bestand.</p>
+      <div class="backup-actions">
+        <button id="export-backup" type="button">Back-up downloaden</button>
+        <label for="backup-file">Back-upbestand importeren (.json)</label>
+        <input id="backup-file" type="file" accept=".json,application/json">
+      </div>
+      <p class="hint">Importeren vervangt je huidige producten en recepten. Je krijgt eerst een bevestiging.</p>
+      <p id="backup-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="page-width footer-note">
+    Je gegevens worden op dit toestel opgeslagen.
+  </footer>
+</body>
+</html>
