@@ -17,12 +17,55 @@
     <div class="page-width">
       <p class="eyebrow">Jouw persoonlijke keukenhulp</p>
       <h1>Mijn recepten</h1>
-      <p>Bewaar voedingsproducten en vind straks recepten die bij je passen.</p>
+      <p>Zoek een recept dat past bij jouw maaltijd en kcal-doel.</p>
     </div>
   </header>
 
   <main class="page-width">
-    <section class="panel" aria-labelledby="products-heading">
+    <section id="home-screen" class="panel screen" aria-labelledby="home-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Start</p>
+          <h2 id="home-heading">Zoek op kcal per portie</h2>
+        </div>
+      </div>
+      <div class="recipe-finder" aria-labelledby="finder-heading">
+        <h3 id="finder-heading">Vind een recept dat bij je past</h3>
+        <label for="target-kcal">Jouw kcal-doel per portie</label>
+        <input id="target-kcal" type="number" min="0.1" step="any" placeholder="Bijvoorbeeld 500">
+        <label for="meal-filter">Maaltijd</label>
+        <select id="meal-filter">
+          <option value="all">Alle maaltijden</option>
+          <option value="ontbijt">Ontbijt</option>
+          <option value="middagmaal">Middagmaal</option>
+          <option value="avondeten">Avondeten</option>
+          <option value="snacks">Snacks</option>
+        </select>
+        <p id="finder-hint" class="hint" role="status" aria-live="polite">Vul een kcal-doel in om passende recepten te zien.</p>
+        <ul id="recipe-matches" class="recipe-matches" aria-label="Recepten binnen 10 procent van je kcal-doel"></ul>
+      </div>
+
+      <nav class="home-navigation" aria-label="App-onderdelen">
+        <a class="navigation-card" href="#products-screen">
+          <span class="eyebrow">Stap 1</span>
+          <strong>Voedingsproducten</strong>
+          <span>Producten toevoegen, zoeken en aanpassen</span>
+        </a>
+        <a class="navigation-card" href="#recipes-screen">
+          <span class="eyebrow">Stap 2</span>
+          <strong>Recepten</strong>
+          <span>Recepten samenstellen en beheren</span>
+        </a>
+        <a class="navigation-card" href="#backup-screen">
+          <span class="eyebrow">Stap 3</span>
+          <strong>Back-up</strong>
+          <span>Gegevens bewaren of terugzetten</span>
+        </a>
+      </nav>
+    </section>
+
+    <section id="products-screen" class="panel screen" aria-labelledby="products-heading" hidden>
+      <a class="back-link" href="#home-screen">← Terug naar startpagina</a>
       <div class="section-heading">
         <div>
           <p class="eyebrow">Stap 1</p>
@@ -56,13 +99,19 @@
         </div>
       </form>
 
+      <div class="starter-products">
+        <button id="add-common-products" class="button-secondary" type="button" disabled>Voeg 200 basisproducten toe</button>
+        <p class="hint">Dit voegt ontbrekende producten toe en laat je eigen invoer staan. kcal-waarden zijn afgeronde gemiddelden; controleer voor nauwkeurigheid het etiket. Bron: <a href="https://fdc.nal.usda.gov/download-datasets.html" target="_blank" rel="noopener noreferrer">USDA FoodData Central SR Legacy</a>.</p>
+      </div>
+
       <label class="search-label" for="product-search">Producten zoeken</label>
       <input id="product-search" type="search" placeholder="Typ een productnaam">
       <p id="status" class="status" role="status" aria-live="polite"></p>
       <ul id="product-list" class="product-list" aria-label="Opgeslagen producten"></ul>
     </section>
 
-    <section class="panel" aria-labelledby="recipes-heading">
+    <section id="recipes-screen" class="panel screen" aria-labelledby="recipes-heading" hidden>
+      <a class="back-link" href="#home-screen">← Terug naar startpagina</a>
       <div class="section-heading">
         <div>
           <p class="eyebrow">Stap 2</p>
@@ -106,29 +155,19 @@
         </div>
       </form>
 
-      <div class="recipe-finder" aria-labelledby="finder-heading">
-        <h3 id="finder-heading">Zoek op kcal per portie</h3>
-        <label for="target-kcal">Jouw kcal-doel per portie</label>
-        <input id="target-kcal" type="number" min="0.1" step="any" placeholder="Bijvoorbeeld 500">
-        <label for="meal-filter">Maaltijd</label>
-        <select id="meal-filter">
-          <option value="all">Alle maaltijden</option>
-          <option value="ontbijt">Ontbijt</option>
-          <option value="middagmaal">Middagmaal</option>
-          <option value="avondeten">Avondeten</option>
-          <option value="snacks">Snacks</option>
-        </select>
-        <p id="finder-hint" class="hint" role="status" aria-live="polite">Vul een kcal-doel in om passende recepten te zien.</p>
-        <ul id="recipe-matches" class="recipe-matches" aria-label="Recepten binnen 10 procent van je kcal-doel"></ul>
+      <div class="starter-recipes">
+        <button id="add-common-recipes" class="button-secondary" type="button" disabled>Voeg 50 basisrecepten toe</button>
+        <p class="hint">Bekende gerechten met zelf geformuleerde bereidingsinstructies. Ontbrekende basisproducten worden toegevoegd; bestaande recepten blijven behouden.</p>
       </div>
 
       <ul id="recipe-list" class="recipe-list" aria-label="Opgeslagen recepten"></ul>
     </section>
 
-    <section class="panel" aria-labelledby="backup-heading">
+    <section id="backup-screen" class="panel screen" aria-labelledby="backup-heading" hidden>
+      <a class="back-link" href="#home-screen">← Terug naar startpagina</a>
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Stap 4</p>
+          <p class="eyebrow">Stap 3</p>
           <h2 id="backup-heading">Back-up</h2>
         </div>
       </div>

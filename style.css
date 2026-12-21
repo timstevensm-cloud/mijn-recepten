@@ -74,6 +74,56 @@ main > .panel + .panel {
   color: #357b65;
 }
 
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #176b54;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.home-navigation {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.navigation-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 122px;
+  padding: 16px;
+  border: 1px solid #bdcec5;
+  border-radius: 10px;
+  color: #18332c;
+  background: #fff;
+  text-decoration: none;
+}
+
+.navigation-card:hover {
+  border-color: #176b54;
+  background: #f3f7f5;
+}
+
+.navigation-card .eyebrow {
+  color: #357b65;
+}
+
+.navigation-card strong {
+  font-size: 1.05rem;
+}
+
+.navigation-card span:last-child {
+  color: #52665f;
+  font-size: 0.9rem;
+}
+
 h2 {
   margin: 4px 0 0;
   font-size: 1.5rem;
@@ -130,6 +180,21 @@ button:focus-visible {
   display: flex;
   gap: 10px;
   margin-top: 16px;
+}
+
+.starter-products,
+.starter-recipes {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid #e1ebe6;
+  border-radius: 10px;
+  background: #f6fbf8;
+}
+
+.starter-products p,
+.starter-recipes p {
+  margin: 10px 0 0;
+  font-size: 0.88rem;
 }
 
 button {
@@ -399,6 +464,10 @@ button.button-secondary:hover {
 
   .panel {
     padding: 18px;
+  }
+
+  .home-navigation {
+    grid-template-columns: 1fr;
   }
 
   .form-grid {

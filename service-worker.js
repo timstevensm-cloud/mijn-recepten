@@ -4,6 +4,8 @@ const appShell = [
   "./index.html",
   "./style.css",
   "./app.js",
+  "./basisproducten.json",
+  "./basisrecepten.json",
   "./manifest.json",
   "./icon.svg",
 ];
