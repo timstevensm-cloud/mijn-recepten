@@ -442,7 +442,7 @@ async function addCommonRecipes() {
       throw new Error(`De basisrecepten konden niet worden geladen (HTTP ${recipeResponse.status}).`);
     }
     const recipeData = await recipeResponse.json();
-    if (!recipeData || !Array.isArray(recipeData.recipes) || recipeData.recipes.length !== 50) {
+    if (!recipeData || !Array.isArray(recipeData.recipes) || recipeData.recipes.length !== 51) {
       throw new Error("De basisreceptenlijst is onvolledig of ongeldig.");
     }
 
@@ -727,6 +727,10 @@ function renderRecipeMatches() {
   }
   if (!Number.isFinite(target) || target <= 0) {
     finderHint.textContent = "Vul een kcal-doel groter dan 0 in.";
+    return;
+  }
+  if (recipes.length === 0) {
+    finderHint.textContent = "Je hebt nog geen recepten opgeslagen. Ga naar Recepten en voeg basisrecepten toe.";
     return;
   }
 
