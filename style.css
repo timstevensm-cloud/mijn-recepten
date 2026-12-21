@@ -308,14 +308,31 @@ button.button-secondary:hover {
 }
 
 .recipe-match {
+  padding: 0;
+  border: 1px solid #d5e8df;
+  border-radius: 9px;
+  background: #f6fbf8;
+}
+
+.recipe-match-link {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
   padding: 12px 14px;
-  border: 1px solid #d5e8df;
-  border-radius: 9px;
-  background: #f6fbf8;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+.recipe-match-link:hover {
+  background: #edf7f1;
+}
+
+.recipe-match-link:focus-visible,
+.recipe-title-link:focus-visible {
+  outline: 3px solid #9ed5bd;
+  outline-offset: 2px;
 }
 
 .recipe-match-name {
@@ -425,6 +442,31 @@ button.button-secondary:hover {
 .recipe-card h3 {
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+.recipe-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.recipe-title-link:hover {
+  color: #176b54;
+  text-decoration: underline;
+}
+
+.recipe-detail-section {
+  margin-top: 24px;
+}
+
+.recipe-detail-section h3 {
+  margin: 0 0 10px;
+}
+
+.recipe-detail-ingredients {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 22px;
 }
 
 .recipe-meta,

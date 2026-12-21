@@ -35,6 +35,11 @@ const targetCaloriesInput = document.querySelector("#target-kcal");
 const mealFilter = document.querySelector("#meal-filter");
 const finderHint = document.querySelector("#finder-hint");
 const recipeMatches = document.querySelector("#recipe-matches");
+const recipeDetailName = document.querySelector("#recipe-detail-name");
+const recipeDetailMeta = document.querySelector("#recipe-detail-meta");
+const recipeDetailCalories = document.querySelector("#recipe-detail-calories");
+const recipeDetailIngredients = document.querySelector("#recipe-detail-ingredients");
+const recipeDetailPreparation = document.querySelector("#recipe-detail-preparation");
 const exportBackupButton = document.querySelector("#export-backup");
 const backupFileInput = document.querySelector("#backup-file");
 const backupStatus = document.querySelector("#backup-status");
@@ -55,8 +60,26 @@ function showBackupStatus(message, isError = false) {
 }
 
 function showCurrentScreen() {
-  const requestedScreenId = window.location.hash.slice(1);
-  const activeScreen = screens.find((screen) => screen.id === requestedScreenId) || screens[0];
+  const requestedRoute = window.location.hash.slice(1);
+  let activeScreen;
+
+  if (requestedRoute.startsWith("recipe/")) {
+    let recipeId;
+    try {
+      recipeId = decodeURIComponent(requestedRoute.slice("recipe/".length));
+    } catch (error) {
+      recipeId = "";
+    }
+    const recipe = recipes.find((item) => item.id === recipeId);
+    activeScreen = screens.find((screen) => screen.id === "recipe-detail-screen");
+    if (recipe && activeScreen) {
+      renderRecipeDetail(recipe);
+    } else {
+      activeScreen = null;
+    }
+  }
+
+  activeScreen = activeScreen || screens.find((screen) => screen.id === requestedRoute) || screens[0];
   screens.forEach((screen) => {
     screen.hidden = screen !== activeScreen;
   });
@@ -156,10 +179,11 @@ function saveRecipe(recipe) {
   });
 }
 
-function addRecipesToDatabase(recipesToAdd) {
+function saveStarterRecipes(recipesToAdd, recipesToUpdate) {
   return new Promise((resolve, reject) => {
     const transaction = database.transaction("recipes", "readwrite");
     const store = transaction.objectStore("recipes");
+    recipesToUpdate.forEach((recipe) => store.put(recipe));
     recipesToAdd.forEach((recipe) => store.add(recipe));
     transaction.oncomplete = resolve;
     transaction.onerror = () => reject(transaction.error || new Error("Basisrecepten konden niet worden opgeslagen."));
@@ -471,17 +495,25 @@ async function addCommonRecipes() {
 
     const productResult = await ensureCommonProducts(commonProducts);
     recipes = await readRecipes();
-    const existingIds = new Set(recipes.map((recipe) => recipe.id));
     const existingKeys = new Set(recipes.map((recipe) =>
       `${recipe.name.trim().toLocaleLowerCase("nl")}|${recipe.category.trim().toLocaleLowerCase("nl")}`
     ));
+    const existingById = new Map(recipes.map((recipe) => [recipe.id, recipe]));
     const productsByKey = new Map(products.map((product) => [productKey(product.name, product.unit), product]));
     const recipesToAdd = [];
+    const recipesToUpdate = [];
 
     for (const sourceRecipe of recipeData.recipes) {
       const id = `basisrecept-${sourceRecipe.id}`;
       const key = `${sourceRecipe.name.trim().toLocaleLowerCase("nl")}|${sourceRecipe.category.trim().toLocaleLowerCase("nl")}`;
-      if (existingIds.has(id) || existingKeys.has(key)) {
+      const existingRecipe = existingById.get(id);
+      if (existingRecipe) {
+        if (existingRecipe.servings !== sourceRecipe.servings) {
+          recipesToUpdate.push({ ...existingRecipe, servings: sourceRecipe.servings });
+        }
+        continue;
+      }
+      if (existingKeys.has(key)) {
         continue;
       }
 
@@ -502,17 +534,18 @@ async function addCommonRecipes() {
         ingredients,
         preparation: sourceRecipe.preparation.trim(),
       });
-      existingIds.add(id);
       existingKeys.add(key);
     }
 
-    if (recipesToAdd.length > 0) {
-      await addRecipesToDatabase(recipesToAdd);
-    }
+    await saveStarterRecipes(recipesToAdd, recipesToUpdate);
     await refreshRecipes();
+    const skipped = recipeData.recipes.length - recipesToAdd.length - recipesToUpdate.length;
+    const updateMessage = recipesToUpdate.length
+      ? ` ${recipesToUpdate.length} bestaande basisrecepten ingesteld op 1 portie.`
+      : "";
     showRecipeStatus(
-      `${recipesToAdd.length} basisrecepten toegevoegd; ${recipeData.recipes.length - recipesToAdd.length} bestaande overgeslagen. ` +
-      `${productResult.added} ontbrekende basisproducten ook toegevoegd.`
+      `${recipesToAdd.length} basisrecepten toegevoegd; ${skipped} bestaande overgeslagen.` +
+      `${updateMessage} ${productResult.added} ontbrekende basisproducten ook toegevoegd.`
     );
   } catch (error) {
     showRecipeStatus(error.message, true);
@@ -652,6 +685,29 @@ function formatCalories(value) {
   return new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 1 }).format(value);
 }
 
+function recipeDetailUrl(recipe) {
+  return `#recipe/${encodeURIComponent(recipe.id)}`;
+}
+
+function renderRecipeDetail(recipe) {
+  recipeDetailName.textContent = recipe.name;
+  recipeDetailMeta.textContent = `${recipe.category} · ${recipe.servings} ${recipe.servings === 1 ? "portie" : "porties"}`;
+  const totalCalories = calculateRecipeCalories(recipe);
+  recipeDetailCalories.textContent = totalCalories === null
+    ? "Een ingrediënt verwijst naar een verwijderd product."
+    : `${formatCalories(totalCalories)} kcal totaal · ${formatCalories(totalCalories / recipe.servings)} kcal per portie`;
+  recipeDetailIngredients.replaceChildren();
+  for (const ingredient of recipe.ingredients) {
+    const item = document.createElement("li");
+    const product = products.find((candidate) => candidate.id === ingredient.productId);
+    item.textContent = product
+      ? `${product.name} — ${formatCalories(ingredient.quantity)} ${product.unit}`
+      : "Een ingrediënt verwijst naar een verwijderd product.";
+    recipeDetailIngredients.append(item);
+  }
+  recipeDetailPreparation.textContent = recipe.preparation;
+}
+
 function renderRecipes() {
   const sortedRecipes = [...recipes].sort((first, second) => first.name.localeCompare(second.name, "nl"));
   recipeCount.textContent = `${recipes.length} ${recipes.length === 1 ? "recept" : "recepten"}`;
@@ -673,7 +729,11 @@ function renderRecipes() {
     header.className = "recipe-card-header";
     const info = document.createElement("div");
     const title = document.createElement("h3");
-    title.textContent = recipe.name;
+    const titleLink = document.createElement("a");
+    titleLink.className = "recipe-title-link";
+    titleLink.href = recipeDetailUrl(recipe);
+    titleLink.textContent = recipe.name;
+    title.append(titleLink);
     const meta = document.createElement("p");
     meta.className = "recipe-meta";
     meta.textContent = `${recipe.category} · ${recipe.servings} ${recipe.servings === 1 ? "portie" : "porties"}`;
@@ -691,10 +751,6 @@ function renderRecipes() {
     }
     info.append(calories);
 
-    const preparation = document.createElement("p");
-    preparation.className = "recipe-preparation";
-    preparation.textContent = recipe.preparation;
-    info.append(preparation);
     header.append(info);
     item.append(header);
 
@@ -760,13 +816,17 @@ function renderRecipeMatches() {
   for (const match of matchingRecipes) {
     const item = document.createElement("li");
     item.className = "recipe-match";
+    const link = document.createElement("a");
+    link.className = "recipe-match-link";
+    link.href = recipeDetailUrl(match.recipe);
     const name = document.createElement("strong");
     name.className = "recipe-match-name";
     name.textContent = `${match.recipe.name} · ${match.recipe.category}`;
     const calories = document.createElement("span");
     calories.className = "recipe-match-calories";
     calories.textContent = `${formatCalories(match.caloriesPerServing)} kcal per portie`;
-    item.append(name, calories);
+    link.append(name, calories);
+    item.append(link);
     recipeMatches.append(item);
   }
 }
@@ -924,6 +984,7 @@ async function start() {
     await refreshProducts();
     resetRecipeForm();
     renderRecipes();
+    showCurrentScreen();
   } catch (error) {
     showStatus(error.message, true);
   }

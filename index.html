@@ -64,6 +64,21 @@
       </nav>
     </section>
 
+    <section id="recipe-detail-screen" class="panel screen" aria-labelledby="recipe-detail-name" hidden>
+      <a class="back-link" href="#home-screen">← Terug naar startscherm</a>
+      <h2 id="recipe-detail-name"></h2>
+      <p id="recipe-detail-meta" class="recipe-meta"></p>
+      <p id="recipe-detail-calories" class="recipe-calories"></p>
+      <div class="recipe-detail-section">
+        <h3>Ingrediënten</h3>
+        <ul id="recipe-detail-ingredients" class="recipe-detail-ingredients"></ul>
+      </div>
+      <div class="recipe-detail-section">
+        <h3>Bereiding</h3>
+        <p id="recipe-detail-preparation" class="recipe-preparation"></p>
+      </div>
+    </section>
+
     <section id="products-screen" class="panel screen" aria-labelledby="products-heading" hidden>
       <a class="back-link" href="#home-screen">← Terug naar startpagina</a>
       <div class="section-heading">
@@ -157,9 +172,10 @@
 
       <div class="starter-recipes">
         <button id="add-common-recipes" class="button-secondary" type="button" disabled>Voeg 51 basisrecepten toe</button>
-        <p class="hint">Bekende gerechten met zelf geformuleerde bereidingsinstructies. Ontbrekende basisproducten worden toegevoegd; bestaande recepten blijven behouden.</p>
+        <p class="hint">Voegt ontbrekende basisproducten en recepten toe en zet bestaande basisrecepten op één portie. Je eigen recepten en aangepaste ingrediënten blijven behouden.</p>
       </div>
 
+      <p class="hint">Tik op de naam van een recept om de ingrediënten en bereiding te bekijken.</p>
       <ul id="recipe-list" class="recipe-list" aria-label="Opgeslagen recepten"></ul>
     </section>
 
