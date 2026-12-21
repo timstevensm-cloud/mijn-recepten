@@ -340,7 +340,8 @@ button.button-secondary:hover {
 }
 
 .recipe-match-name {
-  overflow-wrap: anywhere;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .recipe-match-calories {
@@ -509,8 +510,20 @@ button.button-secondary:hover {
     padding-block: 28px 34px;
   }
 
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
   .panel {
     padding: 18px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
   }
 
   .home-navigation {
@@ -551,5 +564,17 @@ button.button-secondary:hover {
 
   .recipe-card-header {
     flex-direction: column;
+  }
+
+  .recipe-match-link {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .recipe-match-calories {
+    flex: 0 1 auto;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
 }
