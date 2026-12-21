@@ -17,7 +17,9 @@ const list = document.querySelector("#product-list");
 const count = document.querySelector("#product-count");
 const status = document.querySelector("#status");
 const addCommonProductsButton = document.querySelector("#add-common-products");
+const addExtraProductsButton = document.querySelector("#add-extra-products");
 const addCommonRecipesButton = document.querySelector("#add-common-recipes");
+const addExtraRecipesButton = document.querySelector("#add-extra-recipes");
 const recipeForm = document.querySelector("#recipe-form");
 const recipeIdInput = document.querySelector("#recipe-id");
 const recipeNameInput = document.querySelector("#recipe-name");
@@ -388,16 +390,24 @@ function productSlug(name) {
     .replace(/^-|-$/g, "");
 }
 
-async function loadCommonProducts() {
-  const response = await fetch("./basisproducten.json");
+async function loadProductPack(fileName, expectedCount, label) {
+  const response = await fetch(`./${fileName}`);
   if (!response.ok) {
-    throw new Error(`De basisproducten konden niet worden geladen (HTTP ${response.status}).`);
+    throw new Error(`${label} konden niet worden geladen (HTTP ${response.status}).`);
   }
   const data = await response.json();
-  if (!data || !Array.isArray(data.products) || data.products.length !== 200) {
-    throw new Error("De basisproductenlijst is onvolledig of ongeldig.");
+  if (!data || !Array.isArray(data.products) || data.products.length !== expectedCount) {
+    throw new Error(`De lijst met ${label} is onvolledig of ongeldig.`);
   }
   return data.products;
+}
+
+function loadCommonProducts() {
+  return loadProductPack("basisproducten.json", 200, "basisproducten");
+}
+
+function loadExtraProducts() {
+  return loadProductPack("extra-producten.json", 200, "extra ingrediënten");
 }
 
 async function ensureCommonProducts(commonProducts) {
@@ -439,9 +449,15 @@ async function ensureCommonProducts(commonProducts) {
   };
 }
 
+function setSeedButtonsDisabled(disabled) {
+  [addCommonProductsButton, addExtraProductsButton, addCommonRecipesButton, addExtraRecipesButton]
+    .forEach((button) => {
+      button.disabled = disabled;
+    });
+}
+
 async function addCommonProducts() {
-  addCommonProductsButton.disabled = true;
-  addCommonRecipesButton.disabled = true;
+  setSeedButtonsDisabled(true);
   try {
     const commonProducts = await loadCommonProducts();
     const result = await ensureCommonProducts(commonProducts);
@@ -449,14 +465,118 @@ async function addCommonProducts() {
   } catch (error) {
     showStatus(error.message, true);
   } finally {
-    addCommonProductsButton.disabled = false;
-    addCommonRecipesButton.disabled = false;
+    setSeedButtonsDisabled(false);
   }
 }
 
+async function addExtraProducts() {
+  setSeedButtonsDisabled(true);
+  try {
+    const extraProducts = await loadExtraProducts();
+    const result = await ensureCommonProducts(extraProducts);
+    showStatus(`${result.added} extra ingrediënten toegevoegd; ${result.skipped} bestaande producten overgeslagen.`);
+  } catch (error) {
+    showStatus(error.message, true);
+  } finally {
+    setSeedButtonsDisabled(false);
+  }
+}
+
+function validateRecipePack(recipeData, expectedCount, availableProducts, label) {
+  if (!recipeData || !Array.isArray(recipeData.recipes) || recipeData.recipes.length !== expectedCount) {
+    throw new Error(`De lijst met ${label} is onvolledig of ongeldig.`);
+  }
+
+  const availableProductNames = new Set(
+    availableProducts.map((product) => product.name.toLocaleLowerCase("nl"))
+  );
+  const starterIds = new Set();
+  for (const recipe of recipeData.recipes) {
+    if (!recipe || typeof recipe.id !== "string" || !recipe.id || starterIds.has(recipe.id)
+      || typeof recipe.name !== "string" || !recipe.name.trim()
+      || !["Ontbijt", "Middagmaal", "Avondeten", "Snacks"].includes(recipe.category)
+      || !Number.isInteger(recipe.servings) || recipe.servings < 1
+      || typeof recipe.preparation !== "string" || !recipe.preparation.trim()
+      || !Array.isArray(recipe.ingredients) || recipe.ingredients.length === 0) {
+      throw new Error(`De lijst met ${label} bevat een ongeldig recept.`);
+    }
+    starterIds.add(recipe.id);
+    for (const ingredient of recipe.ingredients) {
+      if (!ingredient || typeof ingredient.name !== "string"
+        || !availableProductNames.has(ingredient.name.toLocaleLowerCase("nl"))
+        || !Number.isFinite(ingredient.quantity) || ingredient.quantity <= 0) {
+        throw new Error(`Een ingrediënt in "${recipe.name}" is ongeldig of ontbreekt in de productenlijst.`);
+      }
+    }
+  }
+}
+
+async function mergeRecipePack(sourceRecipes, packProducts, idPrefix) {
+  const productResult = await ensureCommonProducts(packProducts);
+  recipes = await readRecipes();
+  const existingKeys = new Set(recipes.map((recipe) =>
+    `${recipe.name.trim().toLocaleLowerCase("nl")}|${recipe.category.trim().toLocaleLowerCase("nl")}`
+  ));
+  const existingById = new Map(recipes.map((recipe) => [recipe.id, recipe]));
+  const productsByKey = new Map(products.map((product) => [productKey(product.name, product.unit), product]));
+  const packProductByName = new Map(packProducts.map((product) => [product.name.toLocaleLowerCase("nl"), product]));
+  const recipesToAdd = [];
+  const recipesToUpdate = [];
+
+  for (const sourceRecipe of sourceRecipes) {
+    const id = `${idPrefix}${sourceRecipe.id}`;
+    const key = `${sourceRecipe.name.trim().toLocaleLowerCase("nl")}|${sourceRecipe.category.trim().toLocaleLowerCase("nl")}`;
+    const existingRecipe = existingById.get(id);
+    if (existingRecipe) {
+      if (existingRecipe.servings !== sourceRecipe.servings) {
+        recipesToUpdate.push({ ...existingRecipe, servings: sourceRecipe.servings });
+      }
+      continue;
+    }
+    if (existingKeys.has(key)) {
+      continue;
+    }
+
+    const ingredients = sourceRecipe.ingredients.map((ingredient) => {
+      const packProduct = packProductByName.get(ingredient.name.toLocaleLowerCase("nl"));
+      const product = productsByKey.get(productKey(packProduct.name, packProduct.unit));
+      if (!product) {
+        throw new Error(`Product "${packProduct.name}" ontbreekt in de database.`);
+      }
+      return { productId: product.id, quantity: ingredient.quantity };
+    });
+
+    recipesToAdd.push({
+      id,
+      name: sourceRecipe.name.trim(),
+      category: sourceRecipe.category,
+      servings: sourceRecipe.servings,
+      ingredients,
+      preparation: sourceRecipe.preparation.trim(),
+    });
+    existingKeys.add(key);
+  }
+
+  await saveStarterRecipes(recipesToAdd, recipesToUpdate);
+  await refreshRecipes();
+  return {
+    added: recipesToAdd.length,
+    updated: recipesToUpdate.length,
+    skipped: sourceRecipes.length - recipesToAdd.length - recipesToUpdate.length,
+    productsAdded: productResult.added,
+  };
+}
+
+function recipePackStatus(label, result) {
+  const updateMessage = result.updated
+    ? ` ${result.updated} bestaande recepten bijgewerkt naar 1 portie.`
+    : "";
+  return `${result.added} ${label} toegevoegd; ${result.skipped} bestaande overgeslagen.` +
+    `${updateMessage} ${result.productsAdded} ontbrekende ingrediënten ook toegevoegd.`;
+}
+
 async function addCommonRecipes() {
-  addCommonProductsButton.disabled = true;
-  addCommonRecipesButton.disabled = true;
+  setSeedButtonsDisabled(true);
   try {
     const [commonProducts, recipeResponse] = await Promise.all([
       loadCommonProducts(),
@@ -466,92 +586,40 @@ async function addCommonRecipes() {
       throw new Error(`De basisrecepten konden niet worden geladen (HTTP ${recipeResponse.status}).`);
     }
     const recipeData = await recipeResponse.json();
-    if (!recipeData || !Array.isArray(recipeData.recipes) || recipeData.recipes.length !== 51) {
-      throw new Error("De basisreceptenlijst is onvolledig of ongeldig.");
-    }
-
-    const commonProductByName = new Map(
-      commonProducts.map((product) => [product.name.toLocaleLowerCase("nl"), product])
-    );
-    const starterIds = new Set();
-    for (const recipe of recipeData.recipes) {
-      if (!recipe || typeof recipe.id !== "string" || !recipe.id || starterIds.has(recipe.id)
-        || typeof recipe.name !== "string" || !recipe.name.trim()
-        || !["Ontbijt", "Middagmaal", "Avondeten", "Snacks"].includes(recipe.category)
-        || !Number.isInteger(recipe.servings) || recipe.servings < 1
-        || typeof recipe.preparation !== "string" || !recipe.preparation.trim()
-        || !Array.isArray(recipe.ingredients) || recipe.ingredients.length === 0) {
-        throw new Error("De basisreceptenlijst bevat een ongeldig recept.");
-      }
-      starterIds.add(recipe.id);
-      for (const ingredient of recipe.ingredients) {
-        if (!ingredient || typeof ingredient.name !== "string"
-          || !commonProductByName.has(ingredient.name.toLocaleLowerCase("nl"))
-          || !Number.isFinite(ingredient.quantity) || ingredient.quantity <= 0) {
-          throw new Error(`Een ingrediënt in "${recipe.name}" is ongeldig of ontbreekt in de basisproducten.`);
-        }
-      }
-    }
-
-    const productResult = await ensureCommonProducts(commonProducts);
-    recipes = await readRecipes();
-    const existingKeys = new Set(recipes.map((recipe) =>
-      `${recipe.name.trim().toLocaleLowerCase("nl")}|${recipe.category.trim().toLocaleLowerCase("nl")}`
-    ));
-    const existingById = new Map(recipes.map((recipe) => [recipe.id, recipe]));
-    const productsByKey = new Map(products.map((product) => [productKey(product.name, product.unit), product]));
-    const recipesToAdd = [];
-    const recipesToUpdate = [];
-
-    for (const sourceRecipe of recipeData.recipes) {
-      const id = `basisrecept-${sourceRecipe.id}`;
-      const key = `${sourceRecipe.name.trim().toLocaleLowerCase("nl")}|${sourceRecipe.category.trim().toLocaleLowerCase("nl")}`;
-      const existingRecipe = existingById.get(id);
-      if (existingRecipe) {
-        if (existingRecipe.servings !== sourceRecipe.servings) {
-          recipesToUpdate.push({ ...existingRecipe, servings: sourceRecipe.servings });
-        }
-        continue;
-      }
-      if (existingKeys.has(key)) {
-        continue;
-      }
-
-      const ingredients = sourceRecipe.ingredients.map((ingredient) => {
-        const commonProduct = commonProductByName.get(ingredient.name.toLocaleLowerCase("nl"));
-        const product = productsByKey.get(productKey(commonProduct.name, commonProduct.unit));
-        if (!product) {
-          throw new Error(`Product "${commonProduct.name}" ontbreekt in de database.`);
-        }
-        return { productId: product.id, quantity: ingredient.quantity };
-      });
-
-      recipesToAdd.push({
-        id,
-        name: sourceRecipe.name.trim(),
-        category: sourceRecipe.category,
-        servings: sourceRecipe.servings,
-        ingredients,
-        preparation: sourceRecipe.preparation.trim(),
-      });
-      existingKeys.add(key);
-    }
-
-    await saveStarterRecipes(recipesToAdd, recipesToUpdate);
-    await refreshRecipes();
-    const skipped = recipeData.recipes.length - recipesToAdd.length - recipesToUpdate.length;
-    const updateMessage = recipesToUpdate.length
-      ? ` ${recipesToUpdate.length} bestaande basisrecepten ingesteld op 1 portie.`
-      : "";
-    showRecipeStatus(
-      `${recipesToAdd.length} basisrecepten toegevoegd; ${skipped} bestaande overgeslagen.` +
-      `${updateMessage} ${productResult.added} ontbrekende basisproducten ook toegevoegd.`
-    );
+    validateRecipePack(recipeData, 51, commonProducts, "basisrecepten");
+    const result = await mergeRecipePack(recipeData.recipes, commonProducts, "basisrecept-");
+    showRecipeStatus(recipePackStatus("basisrecepten", result));
   } catch (error) {
     showRecipeStatus(error.message, true);
   } finally {
-    addCommonProductsButton.disabled = false;
-    addCommonRecipesButton.disabled = false;
+    setSeedButtonsDisabled(false);
+  }
+}
+
+async function addExtraRecipes() {
+  setSeedButtonsDisabled(true);
+  try {
+    const [commonProducts, extraProducts, recipeResponse] = await Promise.all([
+      loadCommonProducts(),
+      loadExtraProducts(),
+      fetch("./extra-recepten.json"),
+    ]);
+    if (!recipeResponse.ok) {
+      throw new Error(`De extra recepten konden niet worden geladen (HTTP ${recipeResponse.status}).`);
+    }
+    const recipeData = await recipeResponse.json();
+    const availableProducts = [...commonProducts, ...extraProducts];
+    validateRecipePack(recipeData, 100, availableProducts, "extra recepten");
+    const result = await mergeRecipePack(
+      recipeData.recipes,
+      availableProducts,
+      "extra-recept-"
+    );
+    showRecipeStatus(recipePackStatus("extra recepten", result));
+  } catch (error) {
+    showRecipeStatus(error.message, true);
+  } finally {
+    setSeedButtonsDisabled(false);
   }
 }
 
@@ -960,8 +1028,10 @@ recipeForm.addEventListener("submit", async (event) => {
 cancelButton.addEventListener("click", resetForm);
 searchInput.addEventListener("input", renderProducts);
 addCommonProductsButton.addEventListener("click", addCommonProducts);
+addExtraProductsButton.addEventListener("click", addExtraProducts);
 document.querySelector("#add-ingredient").addEventListener("click", () => addIngredientRow());
 addCommonRecipesButton.addEventListener("click", addCommonRecipes);
+addExtraRecipesButton.addEventListener("click", addExtraRecipes);
 cancelRecipeEditButton.addEventListener("click", resetRecipeForm);
 targetCaloriesInput.addEventListener("input", renderRecipeMatches);
 mealFilter.addEventListener("change", renderRecipeMatches);
@@ -978,8 +1048,7 @@ async function start() {
 
   try {
     database = await openDatabase();
-    addCommonProductsButton.disabled = false;
-    addCommonRecipesButton.disabled = false;
+    setSeedButtonsDisabled(false);
     recipes = await readRecipes();
     await refreshProducts();
     resetRecipeForm();

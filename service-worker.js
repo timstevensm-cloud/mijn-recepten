@@ -1,4 +1,4 @@
-const cacheName = "mijn-recepten-v1";
+const cacheName = "mijn-recepten-v2";
 const appShell = [
   "./",
   "./index.html",
@@ -6,6 +6,8 @@ const appShell = [
   "./app.js",
   "./basisproducten.json",
   "./basisrecepten.json",
+  "./extra-producten.json",
+  "./extra-recepten.json",
   "./manifest.json",
   "./icon.svg",
 ];

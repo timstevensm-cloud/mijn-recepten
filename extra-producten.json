@@ -1,0 +1,1005 @@
+{
+    "sourceNote":  "Indicatieve gemiddelde kcal-waarden per 100 g of 100 ml, afgerond. Waarden verschillen per merk en bereidingswijze; controleer voor nauwkeurigheid het etiket.",
+    "products":  [
+                     {
+                         "name":  "Paksoi, rauw",
+                         "kcal":  13,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Chinese kool, rauw",
+                         "kcal":  16,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Savooiekool, rauw",
+                         "kcal":  27,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Spitskool, rauw",
+                         "kcal":  27,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Venkelknol, rauw",
+                         "kcal":  31,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Pastinaak, gekookt",
+                         "kcal":  75,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Knolselderij, gekookt",
+                         "kcal":  42,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Koolraap, rauw",
+                         "kcal":  27,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Rammenas, rauw",
+                         "kcal":  18,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Radijs, ingelegd",
+                         "kcal":  16,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Artisjok, rauw",
+                         "kcal":  47,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Asperges, groen, rauw",
+                         "kcal":  20,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Spruitjes, gekookt",
+                         "kcal":  43,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Pompoen, fles, rauw",
+                         "kcal":  45,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Pompoen, hokkaido, rauw",
+                         "kcal":  63,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Okra, rauw",
+                         "kcal":  33,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Bamboescheuten, uit blik",
+                         "kcal":  19,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Taugé, rauw",
+                         "kcal":  30,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Zuurkool, uitgelekt",
+                         "kcal":  19,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Raapstelen, rauw",
+                         "kcal":  22,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Snijbiet, rauw",
+                         "kcal":  19,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Waterkers, rauw",
+                         "kcal":  11,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Rabarber, rauw",
+                         "kcal":  21,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Witloof, rauw",
+                         "kcal":  17,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Courgette, geel, rauw",
+                         "kcal":  17,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Paprika, geel, geroosterd",
+                         "kcal":  27,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Jalapeñopeper, rauw",
+                         "kcal":  29,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Lotuswortel, rauw",
+                         "kcal":  74,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Waterkastanjes, uit blik",
+                         "kcal":  97,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Shiitake, rauw",
+                         "kcal":  34,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Enoki, rauw",
+                         "kcal":  37,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Portobello, rauw",
+                         "kcal":  22,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Shimeji, rauw",
+                         "kcal":  22,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Eekhoorntjesbrood, gedroogd",
+                         "kcal":  286,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Rodekool, gekookt",
+                         "kcal":  31,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Artisjokharten, gemarineerd",
+                         "kcal":  99,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Gegrilde paprika, uit pot",
+                         "kcal":  30,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Rundstoofvlees, mager, rauw",
+                         "kcal":  187,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Runderschenkel, rauw",
+                         "kcal":  201,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Runderborst, rauw",
+                         "kcal":  250,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Runderrib, rauw",
+                         "kcal":  320,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Lamsgehakt, mager, rauw",
+                         "kcal":  282,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Lamsschouder, rauw",
+                         "kcal":  250,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Varkensschouder, rauw",
+                         "kcal":  245,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Varkensbuik, rauw",
+                         "kcal":  518,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Spekblokjes, gerookt",
+                         "kcal":  400,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Pancetta",
+                         "kcal":  458,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Chorizo",
+                         "kcal":  455,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Rookworst",
+                         "kcal":  320,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Varkensworst, rauw",
+                         "kcal":  300,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Kippendij, zonder vel, rauw",
+                         "kcal":  119,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Kippenbout, met vel, rauw",
+                         "kcal":  161,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Eendenborst, zonder vel, rauw",
+                         "kcal":  140,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Kalkoengehakt, mager, rauw",
+                         "kcal":  170,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Hertenvlees, rauw",
+                         "kcal":  158,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Konijn, rauw",
+                         "kcal":  173,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Runderlever, rauw",
+                         "kcal":  135,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Kippenlever, gebakken",
+                         "kcal":  119,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Gekookte ham",
+                         "kcal":  145,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Beenham, gerookt",
+                         "kcal":  163,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Salami",
+                         "kcal":  407,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Bloedworst",
+                         "kcal":  379,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Varkenslende, rauw",
+                         "kcal":  192,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Ganzenborst, rauw",
+                         "kcal":  161,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Lamslever, rauw",
+                         "kcal":  139,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Makreel, gerookt",
+                         "kcal":  305,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Makreel, gestoomd",
+                         "kcal":  205,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Sardines, uit blik in olie, uitgelekt",
+                         "kcal":  208,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Haring, gezouten",
+                         "kcal":  217,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Schelvis, gerookt",
+                         "kcal":  116,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Koolvis, gebakken",
+                         "kcal":  92,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Zeebaars, gebakken",
+                         "kcal":  124,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Forel, gerookt",
+                         "kcal":  148,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Tonijnsteak, rauw",
+                         "kcal":  144,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Ansjovis, uit blik in olie",
+                         "kcal":  210,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Mosselen, rauw",
+                         "kcal":  172,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Venusschelpen, gekookt",
+                         "kcal":  148,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Inktvis, gekookt",
+                         "kcal":  92,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Octopus, gekookt",
+                         "kcal":  164,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Krabvlees, gekookt",
+                         "kcal":  83,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Sint-jakobsschelpen, gekookt",
+                         "kcal":  111,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Oesters, rauw",
+                         "kcal":  68,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Paling, gerookt",
+                         "kcal":  305,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Zalmforel, rauw",
+                         "kcal":  148,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Adzukibonen, droog",
+                         "kcal":  329,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Kidneybonen, uit blik, uitgelekt",
+                         "kcal":  124,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Cannellinibonen, gekookt",
+                         "kcal":  114,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Limabonen, gekookt",
+                         "kcal":  106,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Witte bonen, navy, gekookt",
+                         "kcal":  140,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Edamame, diepvries",
+                         "kcal":  121,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Sojabonen, gekookt",
+                         "kcal":  173,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Mungbonen, gekookt",
+                         "kcal":  105,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Spliterwten, gekookt",
+                         "kcal":  118,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Gele spliterwten, droog",
+                         "kcal":  341,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Rode linzen, droog",
+                         "kcal":  358,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Belugalinzen, gekookt",
+                         "kcal":  116,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Tuinbonen, gekookt",
+                         "kcal":  110,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Lupinebonen, gekookt",
+                         "kcal":  119,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Tempeh, gerookt",
+                         "kcal":  192,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Seitan",
+                         "kcal":  141,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Sojastukjes, droog",
+                         "kcal":  327,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Hummus, naturel",
+                         "kcal":  240,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Falafel, bereid",
+                         "kcal":  333,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Bulgur, medium gekookt",
+                         "kcal":  83,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Parelgort, gekookt",
+                         "kcal":  352,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Gerst, gekookt",
+                         "kcal":  123,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Gierst, droog",
+                         "kcal":  378,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Boekweitkorrels, droog",
+                         "kcal":  343,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Polenta, droog",
+                         "kcal":  370,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Arboriorijst, droog",
+                         "kcal":  358,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Wilde rijst, droog",
+                         "kcal":  357,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Orzo, droog",
+                         "kcal":  371,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Sobanoedels, droog",
+                         "kcal":  336,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Udonnoedels, gekookt",
+                         "kcal":  127,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Glasnoedels, droog",
+                         "kcal":  351,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Rijstvermicelli, droog",
+                         "kcal":  364,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Speltmeel, volkoren",
+                         "kcal":  338,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Roggebloem, volkoren",
+                         "kcal":  335,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Kikkererwtenmeel",
+                         "kcal":  387,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Maïsmeel",
+                         "kcal":  361,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Cassavemeel",
+                         "kcal":  350,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Kokosmeel",
+                         "kcal":  400,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Amandelmeel",
+                         "kcal":  571,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Volkorenwrap",
+                         "kcal":  310,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Volkorenpitabrood",
+                         "kcal":  262,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Naanbrood",
+                         "kcal":  310,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Briochebrood",
+                         "kcal":  330,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Maïstortilla",
+                         "kcal":  218,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Ricotta, light",
+                         "kcal":  174,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Mascarpone",
+                         "kcal":  429,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Crème fraîche, 30% vet",
+                         "kcal":  292,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Zure room",
+                         "kcal":  193,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Karnemelk, vol",
+                         "kcal":  40,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Geitenkaas, zacht",
+                         "kcal":  268,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Halloumi",
+                         "kcal":  321,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Blauwschimmelkaas",
+                         "kcal":  353,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Cheddar, gerijpt",
+                         "kcal":  403,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Parmezaanse kaas, geraspt",
+                         "kcal":  431,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Gruyère",
+                         "kcal":  413,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Emmentaler",
+                         "kcal":  393,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Brie",
+                         "kcal":  334,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Camembert",
+                         "kcal":  300,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Provolone",
+                         "kcal":  351,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Kwark, vol",
+                         "kcal":  121,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Geëvaporeerde melk",
+                         "kcal":  134,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Roomkaas, light",
+                         "kcal":  220,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Kookroom, haver",
+                         "kcal":  120,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Mango, rauw",
+                         "kcal":  60,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Ananas, uit blik, ongezoet",
+                         "kcal":  53,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Kiwi, rauw",
+                         "kcal":  61,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Peer, rauw",
+                         "kcal":  57,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Perzik, rauw",
+                         "kcal":  39,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Pruim, rauw",
+                         "kcal":  46,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Vijgen, vers",
+                         "kcal":  249,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Medjouldadels, zonder pit",
+                         "kcal":  277,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Rozijnen, sultana",
+                         "kcal":  299,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Cranberries, gedroogd en gezoet",
+                         "kcal":  325,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Kokosvlees, vers",
+                         "kcal":  354,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Cashewnoten, ongezouten",
+                         "kcal":  553,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Pistachenoten, ongezouten",
+                         "kcal":  562,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Hazelnoten, geroosterd",
+                         "kcal":  628,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Pecannoten",
+                         "kcal":  691,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Zonnebloempitten, geroosterd",
+                         "kcal":  584,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Pompoenpitten, geroosterd",
+                         "kcal":  559,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Sesamzaad, zwart",
+                         "kcal":  573,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Lijnzaad, gemalen",
+                         "kcal":  534,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Hennepzaad",
+                         "kcal":  553,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Kokosmelk, vol",
+                         "kcal":  197,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Kokosmelk, light",
+                         "kcal":  68,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Rode currypasta",
+                         "kcal":  120,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Groene currypasta",
+                         "kcal":  90,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Gele currypasta",
+                         "kcal":  150,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Laksa currypasta",
+                         "kcal":  150,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Vissaus",
+                         "kcal":  35,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Oestersaus",
+                         "kcal":  51,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Hoisinsaus",
+                         "kcal":  220,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Miso, pasta",
+                         "kcal":  199,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Tahini",
+                         "kcal":  595,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Pindasaus",
+                         "kcal":  215,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Teriyakisaus",
+                         "kcal":  89,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Balsamicoazijn",
+                         "kcal":  88,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Appelciderazijn",
+                         "kcal":  21,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Rijstazijn",
+                         "kcal":  18,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Worcestersaus",
+                         "kcal":  78,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Dijonmosterd",
+                         "kcal":  66,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Mosterd, grof",
+                         "kcal":  130,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Harissapasta",
+                         "kcal":  120,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Sambal oelek",
+                         "kcal":  45,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Srirachasaus",
+                         "kcal":  93,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Barbecuesaus",
+                         "kcal":  172,
+                         "unit":  "ml"
+                     },
+                     {
+                         "name":  "Kappertjes, uitgelekt",
+                         "kcal":  23,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Groene olijven",
+                         "kcal":  145,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Zwarte olijven",
+                         "kcal":  116,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Jalapeño, ingelegd",
+                         "kcal":  27,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Garam masala",
+                         "kcal":  379,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Gerookt paprikapoeder",
+                         "kcal":  282,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Komijnzaad",
+                         "kcal":  375,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Korianderzaad",
+                         "kcal":  298,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Venkelzaad",
+                         "kcal":  345,
+                         "unit":  "g"
+                     },
+                     {
+                         "name":  "Kardemom, gemalen",
+                         "kcal":  311,
+                         "unit":  "g"
+                     }
+                 ]
+}
